@@ -1,63 +1,43 @@
 package pt.unl.fct.di.adc.firstwebapp.resources;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Calendar;
-import java.util.ArrayList;
 import java.util.logging.Logger;
 
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.QueryParam;
-import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
-import jakarta.ws.rs.core.HttpHeaders;
-import jakarta.ws.rs.core.Response.Status;
+import com.google.cloud.Timestamp;
+import com.google.cloud.datastore.Datastore;
+import com.google.cloud.datastore.DatastoreOptions;
+import com.google.cloud.datastore.Entity;
+import com.google.cloud.datastore.Key;
+import com.google.cloud.datastore.PathElement;
+import com.google.cloud.datastore.StringValue;
+import com.google.cloud.datastore.Transaction;
 
 import jakarta.servlet.http.HttpServletRequest;
-
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response.Status;
 import pt.unl.fct.di.adc.firstwebapp.util.AuthToken;
 import pt.unl.fct.di.adc.firstwebapp.util.LoginData;
 import pt.unl.fct.di.adc.firstwebapp.util.PasswordHasher;
 import pt.unl.fct.di.adc.firstwebapp.util.requests.LoginRequest;
 import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseError;
 import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseLogin;
-import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseError.ErrorMsgs;
-
-import com.google.cloud.Timestamp;
-import com.google.cloud.datastore.Key;
-import com.google.cloud.datastore.Query;
-import com.google.cloud.datastore.Entity;
-import com.google.cloud.datastore.Datastore;
-import com.google.cloud.datastore.KeyFactory;
-import com.google.cloud.datastore.PathElement;
-import com.google.cloud.datastore.StringValue;
-import com.google.cloud.datastore.Transaction;
-import com.google.cloud.datastore.QueryResults;
-import com.google.cloud.datastore.DatastoreOptions;
-import com.google.cloud.datastore.StructuredQuery.OrderBy;
-import com.google.cloud.datastore.StructuredQuery.PropertyFilter;
-import com.google.cloud.datastore.StructuredQuery.CompositeFilter;
 
 @Path("/login")
 @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
 public class LoginResource {
 
-	private static final String MESSAGE_INVALID_CREDENTIALS = "Incorrect username or password.";
-	private static final String MESSAGE_NEXT_PARAMETER_INVALID = "Request parameter 'next' must be greater or equal to 0.";
 
 	private static final String LOG_MESSAGE_LOGIN_ATTEMP = "Login attempt by user: ";
-	private static final String LOG_MESSAGE_LOGIN_SUCCESSFUL = "Login successful by user: ";
 	private static final String LOG_MESSAGE_WRONG_PASSWORD = "Wrong password for: ";
 	private static final String LOG_MESSAGE_UNKNOW_USER = "Failed login attempt for username: ";
 
 	private static final String USER_PWD = "user_pwd";
-	private static final String USER_LOGIN_TIME = "user_login_time";
 
 	/**
 	 * Logger Object
@@ -133,7 +113,7 @@ public class LoginResource {
 							? StringValue.newBuilder(cityLatLong).setExcludeFromIndexes(true).build()
 							: StringValue.newBuilder("").setExcludeFromIndexes(true).build())
 					.set("user_login_city", headers.getHeaderString("X-AppEngine-City") != null
-							? headers.getHeaderString("X-AppEngine-CIty")
+							? headers.getHeaderString("X-AppEngine-City")
 							: "")
 					.set("user_login_country", headers.getHeaderString("X-AppEngine-Country") != null
 							? headers.getHeaderString("X-AppEngine-Country")

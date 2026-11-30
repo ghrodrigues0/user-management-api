@@ -1,22 +1,23 @@
 package pt.unl.fct.di.adc.firstwebapp.resources;
 
-import com.google.cloud.datastore.*;
-import jakarta.servlet.http.HttpServletRequest;
+import java.util.logging.Logger;
+
+import com.google.cloud.datastore.Datastore;
+import com.google.cloud.datastore.DatastoreOptions;
+import com.google.cloud.datastore.Entity;
+import com.google.cloud.datastore.Key;
+import com.google.cloud.datastore.Transaction;
+
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseError;
-import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseModifyAccount;
 import pt.unl.fct.di.adc.firstwebapp.util.AuthToken;
 import pt.unl.fct.di.adc.firstwebapp.util.requests.ModifyAccountRequest;
-
-import java.util.Objects;
-import java.util.logging.Logger;
+import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseError;
+import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseModifyAccount;
 
 @Path("/modaccount")
 @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")

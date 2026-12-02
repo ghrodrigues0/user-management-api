@@ -33,9 +33,8 @@ public class RegisterData {
 
 		// The role is no longer chosen by the client: RegisterResource always
 		// creates USER accounts, so any "role" field sent is ignored.
-		return nonEmptyOrBlankField(username) &&
-				nonEmptyOrBlankField(password) &&
-				username.contains("@") &&
+		return InputValidator.isValidPassword(password) &&
+				InputValidator.isValidEmail(username) &&
 				password.equals(confirmation) &&
 				nonEmptyOrBlankField(phone) && phone.matches("\\d{9}");
 	}

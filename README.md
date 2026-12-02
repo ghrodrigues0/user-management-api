@@ -18,7 +18,7 @@ Individual project for the *ADC* course at NOVA School of Science and Technology
 - **Three roles:** `USER`, `BOFFICER` (back office) and `ADMIN`. Each endpoint checks the caller's role from the session before doing anything.
 - **Transactions:** registration, login (session plus audit log), password, role and account changes, and account deletion all run inside Datastore transactions, with rollback on failure.
 - **Login audit log:** each successful login records IP, host, time and the approximate location App Engine provides (city, country, lat/long), as a child entity of the user.
-- **Input validation:** usernames must contain `@`, phone numbers must have 9 digits, and the password must match its confirmation.
+- **Input validation:** usernames must be a valid email address, passwords need at least 8 characters (checked on registration and on password change, not on login), phone numbers must have 9 digits, and the password must match its confirmation. The rules live in a single class, InputValidator.
 
 ## Security changes after the course
 

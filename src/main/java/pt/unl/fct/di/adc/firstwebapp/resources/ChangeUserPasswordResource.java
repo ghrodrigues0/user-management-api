@@ -8,6 +8,7 @@ import pt.unl.fct.di.adc.firstwebapp.util.PasswordHasher;
 import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseError;
 import pt.unl.fct.di.adc.firstwebapp.util.responses.ResponseChangeUserPassword;
 import pt.unl.fct.di.adc.firstwebapp.util.requests.ChangeUserPasswordRequest;
+import pt.unl.fct.di.adc.firstwebapp.util.InputValidator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,7 @@ public class ChangeUserPasswordResource {
 
         if (input == null || input.username == null || input.username.isBlank()
                 || input.oldPassword == null || input.oldPassword.isBlank()
-                || input.newPassword == null || input.newPassword.isBlank())
+                || !InputValidator.isValidPassword(input.newPassword))
             return Response.ok()
                     .entity(new ResponseError("INVALID_INPUT", 9906, ResponseError.ErrorMsgs.INVALID_INPUT))
                     .build();
